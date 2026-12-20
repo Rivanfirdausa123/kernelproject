@@ -1,0 +1,4 @@
+# BusyBox init configuration.
+::sysinit:/etc/init.d/rcS
+::respawn:/bin/cttyhack /bin/sh -l
+::ctrlaltdel:/sbin/reboot

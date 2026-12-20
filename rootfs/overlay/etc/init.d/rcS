@@ -1,0 +1,17 @@
+#!/bin/sh
+# Runs once at boot, before the shell starts.
+
+mount -t proc     proc     /proc
+mount -t sysfs    sysfs    /sys
+mount -t devtmpfs devtmpfs /dev
+mount -t tmpfs    tmpfs    /tmp
+mount -t debugfs  debugfs  /sys/kernel/debug 2>/dev/null
+
+hostname lab
+
+cat <<BANNER
+
+  Kernel Lab: Linux $(uname -r) on $(uname -m)
+  Try 'insmod /lib/modules/lab.ko'. Type 'poweroff' to leave.
+
+BANNER
