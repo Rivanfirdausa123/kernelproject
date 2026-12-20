@@ -16,9 +16,9 @@ jobs:
           - arch: x86_64
             packages: qemu-system-x86
           - arch: arm64
-            packages: gcc-aarch64-linux-gnu qemu-system-arm
+            packages: gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-system-arm
           - arch: riscv
-            packages: gcc-riscv64-linux-gnu qemu-system-misc
+            packages: gcc-riscv64-linux-gnu libc6-dev-riscv64-cross qemu-system-misc
 
     steps:
       - uses: actions/checkout@v4
