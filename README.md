@@ -1,5 +1,7 @@
 # Kernel Lab
 
+[![build](https://github.com/Rivanfirdausa123/kernelproject/actions/workflows/build.yml/badge.svg)](https://github.com/Rivanfirdausa123/kernelproject/actions/workflows/build.yml)
+
 A small environment for building Linux for x86_64, arm64 and riscv64,
 booting it in QEMU on a BusyBox initramfs, and stepping through it line by
 line with gdb. Everything goes through one script:

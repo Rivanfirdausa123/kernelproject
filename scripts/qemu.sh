@@ -22,6 +22,7 @@ qemu_boot() {
 		-initrd "$initrd"
 		-append "console=$CONSOLE nokaslr $APPEND"
 		-nographic
+		-nic none
 		-no-reboot
 	)
 

@@ -1,0 +1,43 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  boot:
+    name: ${{ matrix.arch }}
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            packages: qemu-system-x86
+          - arch: arm64
+            packages: gcc-aarch64-linux-gnu libc6-dev-arm64-cross qemu-system-arm
+          - arch: riscv
+            packages: gcc-riscv64-linux-gnu libc6-dev-riscv64-cross qemu-system-misc
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential flex bison bc cpio libelf-dev ${{ matrix.packages }}
+
+      - name: Build
+        run: ./run.sh build ${{ matrix.arch }}
+
+      - name: Boot and power off
+        run: |
+          (sleep 60; echo poweroff; sleep 60) |
+            timeout 150 ./run.sh ${{ matrix.arch }} --no-build | tee boot.log
+          grep -q 'Kernel Lab: Linux' boot.log
+          grep -q 'reboot: Power down' boot.log
+
+      - name: Disk usage
+        run: ./run.sh size
