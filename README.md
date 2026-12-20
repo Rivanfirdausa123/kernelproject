@@ -304,3 +304,8 @@ BusyBox in `busybox/`, the module in `module/`, and the initramfs in
 - **x86_64** needs the libelf headers to build `objtool`. Its config
   includes ACPI, which is how `poweroff` reaches QEMU, and PCI, which the
   ACPI tables of the q35 machine depend on.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The one exception is `module/lab.c`, which is
+GPL-2.0 like the kernel it is built against, as its SPDX header says.
